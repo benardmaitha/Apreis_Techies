@@ -1,0 +1,95 @@
+/* Apreis Techies — seasonal layer (Christmas / New Year).
+   Remove the <link> to this file and the christmas.js <script> from index.html to switch it off. */
+
+html.xm-lock{overflow:hidden}
+
+/* ---------- snow ---------- */
+.xm-snow{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.xm-snow.on{opacity:1}
+
+.xm-snowbtn{position:fixed;left:18px;bottom:18px;z-index:80;width:44px;height:44px;border-radius:50%;border:1px solid #d3e3f6;background:#fff;color:var(--blue);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 10px 26px #0d3c6d24;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .25s;animation:xm-btnin .7s cubic-bezier(.2,.8,.2,1) 2.2s both}
+.xm-snowbtn:hover{transform:translateY(-3px) rotate(30deg);box-shadow:0 14px 30px #0d3c6d33}
+.xm-snowbtn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.xm-snowbtn svg{width:22px;height:22px;transition:opacity .25s}
+.xm-snowbtn[aria-pressed="false"]{color:#8b9bb0;background:#f1f5fa}
+.xm-snowbtn[aria-pressed="false"] svg{opacity:.55}
+@keyframes xm-btnin{from{opacity:0;translate:0 14px;scale:.8}to{opacity:1;translate:0 0;scale:1}}
+
+/* ---------- overlay ---------- */
+.xm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;visibility:hidden;pointer-events:none;transition:visibility 0s linear .6s}
+.xm.open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.xm-backdrop{position:absolute;inset:0;background:rgba(5,24,62,.6);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;transition:opacity .6s ease}
+.xm.open .xm-backdrop{opacity:1}
+
+.xm-card{position:relative;width:min(900px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;display:grid;grid-template-columns:.92fr 1.08fr;background:#fff;border-radius:10px;box-shadow:0 44px 100px rgba(3,20,56,.5);opacity:0;transform:translateY(36px) scale(.96);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.85,.2,1)}
+.xm.open .xm-card{opacity:1;transform:none;transition-delay:.1s}
+
+.xm-close{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid #dbe6f3;background:#ffffffee;color:#17345c;font:400 22px/1 'DM Sans',sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 2px;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .2s}
+.xm-close:hover{transform:rotate(90deg);background:#fff}
+.xm-close:focus-visible,.xm .btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* left: scene */
+.xm-scene{position:relative;min-height:440px;background:linear-gradient(150deg,#073a8d 0%,#0754bd 45%,#0a9fe0 100%);display:grid;place-items:center;overflow:hidden}
+.xm-scene:before,.xm-scene:after{content:"";position:absolute;border:1px solid #ffffff3d;border-radius:50%;width:400px;height:230px;transform:rotate(-28deg)}
+.xm-scene:after{width:500px;height:310px;border-color:#ffffff24}
+.xm.open .xm-scene:before{animation:xm-spin-a 80s linear infinite}
+.xm.open .xm-scene:after{animation:xm-spin-b 110s linear infinite}
+@keyframes xm-spin-a{to{transform:rotate(332deg)}}
+@keyframes xm-spin-b{to{transform:rotate(-388deg)}}
+.xm-tree{position:relative;z-index:1;width:min(300px,82%);height:auto;overflow:visible;filter:drop-shadow(0 18px 24px rgba(2,20,60,.35))}
+.xm-tree *{transform-box:fill-box}
+.xm-tier{transform-origin:50% 100%}
+.xm-star{transform-origin:50% 50%}
+.xm-scene-note{position:absolute;left:20px;right:20px;bottom:16px;z-index:1;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.14em;color:#cdeeff;font-weight:600}
+
+/* animations only once opened, so they play as the card arrives */
+.xm.open .xm-tier{animation:xm-grow .8s cubic-bezier(.2,.9,.25,1.12) both}
+.xm.open .xm-tier.t3{animation-delay:.4s}
+.xm.open .xm-tier.t2{animation-delay:.6s}
+.xm.open .xm-tier.t1{animation-delay:.8s}
+@keyframes xm-grow{from{opacity:0;transform:scale(.15)}to{opacity:1;transform:none}}
+.xm.open .xm-star{animation:xm-star .9s cubic-bezier(.2,1.25,.3,1) 1.15s both}
+@keyframes xm-star{from{opacity:0;transform:scale(0) rotate(-140deg)}to{opacity:1;transform:none}}
+.xm.open .xm-glow{animation:xm-glow 3.2s ease-in-out 2s infinite}
+@keyframes xm-glow{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+.xm.open .xm-bulb{animation:xm-twinkle 2.6s ease-in-out infinite}
+@keyframes xm-twinkle{0%,100%{opacity:.4}50%{opacity:1}}
+.xm.open .xm-gifts{animation:xm-fade .8s ease 1.5s both}
+@keyframes xm-fade{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+
+/* right: copy */
+.xm-copy{padding:52px 36px 40px;display:flex;flex-direction:column;justify-content:center}
+.xm-kicker{margin:0 0 18px;font-size:13px;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:10px}
+.xm-kicker:before{content:"";width:24px;height:2px;background:var(--cyan)}
+.xm-copy h2{margin:0;font:800 clamp(36px,4.4vw,50px)/1.05 Manrope,sans-serif;letter-spacing:-.065em;color:#0d1a31}
+.xm-copy h2 em{font-family:Georgia,serif;font-weight:400;color:var(--blue);letter-spacing:-.05em}
+.xm-copy p.xm-text{margin:20px 0 28px;font-size:14px;line-height:1.8;color:#586981;max-width:420px}
+.xm-actions{display:flex;gap:12px;flex-wrap:wrap}
+.xm-actions .btn{cursor:pointer;font-family:inherit;gap:16px;padding:16px 18px}
+.xm-actions .btn-outline{background:#fff}
+.xm.open .xm-copy>*{animation:xm-rise .85s cubic-bezier(.2,.8,.2,1) both}
+.xm.open .xm-copy>:nth-child(1){animation-delay:.45s}
+.xm.open .xm-copy>:nth-child(2){animation-delay:.55s}
+.xm.open .xm-copy>:nth-child(3){animation-delay:.67s}
+.xm.open .xm-copy>:nth-child(4){animation-delay:.79s}
+@keyframes xm-rise{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+
+@media(max-width:760px){
+  .xm{padding:14px}
+  .xm-card{grid-template-columns:1fr;max-height:calc(100dvh - 28px)}
+  .xm-scene{min-height:0;height:230px}
+  .xm-tree{width:auto;height:196px}
+  .xm-scene:before{width:320px;height:190px}
+  .xm-scene:after{width:400px;height:250px}
+  .xm-scene-note{display:none}
+  .xm-copy{padding:28px 24px 28px}
+  .xm-copy h2{font-size:36px}
+  .xm-copy p.xm-text{margin:16px 0 22px;font-size:13px}
+  .xm-actions .btn{flex:1 1 100%;justify-content:space-between}
+  .xm-snowbtn{left:12px;bottom:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .xm *,.xm,.xm-card,.xm-backdrop,.xm-snowbtn{animation:none!important;transition:none!important}
+  .xm-snowbtn{opacity:1}
+}
